@@ -1513,3 +1513,93 @@ button {
     animation: none
   }
 }
+@media(max-width:700px) {
+  .topbar {
+    padding-top: max(18px,env(safe-area-inset-top));
+    padding-left: max(20px,env(safe-area-inset-left));
+    padding-right: max(20px,env(safe-area-inset-right))
+  }
+  .sound-button {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center
+  }
+  .scene {
+    padding-left: max(20px,env(safe-area-inset-left));
+    padding-right: max(20px,env(safe-area-inset-right));
+    padding-bottom: max(88px,calc(76px + env(safe-area-inset-bottom)))
+  }
+  .scene-nav {
+    top: auto;
+    right: auto;
+    bottom: max(10px,env(safe-area-inset-bottom));
+    left: 50%;
+    flex-direction: row;
+    gap: 0;
+    padding: 2px 4px;
+    transform: translateX(-50%)
+  }
+  .nav-dot,.nav-dot.current {
+    position: relative;
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none
+  }
+  .nav-dot::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #e6b8ca88;
+    transition: width .2s,height .2s,background .2s
+  }
+  .nav-dot.current::before {
+    width: 6px;
+    height: 17px;
+    border-radius: 8px;
+    background: var(--pink);
+    box-shadow: 0 0 12px #f289ab
+  }
+  .gallery-arrow {
+    width: 44px;
+    height: 44px
+  }
+  .gallery-play {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: .72rem
+  }
+  .gallery-dots {
+    gap: 1px
+  }
+  .gallery-dots button,.gallery-dots button.active {
+    display: grid;
+    width: 24px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: transparent
+  }
+  .gallery-dots button::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e2a8bd88;
+    transition: width .2s,background .2s
+  }
+  .gallery-dots button.active::before {
+    width: 19px;
+    border-radius: 9px;
+    background: var(--pink)
+  }
+  .photo-frame {
+    height: clamp(270px,88vw,470px)
+  }
+}

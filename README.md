@@ -1,6 +1,6 @@
 # For my Sanu, Kritika ♡
 
-A pink Christmas surprise from Dipesh, built as a responsive, no-build static website. It includes a six chapter love story, an auto-playing and clickable gallery using all 19 photos, a flying Santa sleigh with a favorite photo, interactive gift notes, falling snow, and a typewriter Christmas message.
+A responsive, phone-friendly pink Christmas surprise from Dipesh. It includes a six chapter love story, large touch controls, a lighter gallery of all 19 photos, an auto-playing and clickable slideshow, a flying Santa sleigh with a favorite photo, interactive gift notes, falling snow, and a typewriter Christmas message.
 
 ## Run it in VS Code
 
