@@ -3,53 +3,37 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#321d29">
-  <title>A small garden of us</title>
+  <meta name="theme-color" content="#4a1935">
+  <meta name="description" content="A Christmas surprise, made with love for Kritika, from Dipesh.">
+  <title>For my Sanu, Kritika ♡</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="page-shell">
-    <header class="topbar" aria-label="Page header">
-      <a class="monogram" href="#letter" aria-label="Go to the letter">D<span>♥</span>K</a>
-      <button class="share-button" id="shareButton" type="button">Share this letter <span aria-hidden="true">↗</span></button>
-    </header>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="flowers flowers-left" aria-hidden="true">✿</div>
-      <p class="eyebrow">A LITTLE GARDEN OF MEMORIES</p>
-      <h1 id="page-title">For Kritika,<br><em>with care.</em></h1>
-      <p class="intro">Our story began on 18 November 2024. This is not a record of every word—just a quiet thank-you for the moments that made the journey beautiful.</p>
-      <a class="scroll-cue" href="#moments">keep reading <span>↓</span></a>
-      <div class="flowers flowers-right" aria-hidden="true">❀</div>
+  <div class="loader" id="loader" aria-label="Preparing a little Christmas magic"><div class="loader-heart">♡</div><p>wrapping a little love for you…</p></div>
+  <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="glow glow-one" aria-hidden="true"></div><div class="glow glow-two" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="#welcome" aria-label="Back to the beginning">D<span>♡</span>K</a><div class="top-actions"><span class="chapter-label" id="chapterLabel">A LITTLE SURPRISE</span><button class="sound-button" id="shareButton" type="button" aria-label="Share this surprise">♡ <span>Share</span></button></div></header>
+
+  <main>
+    <section class="scene welcome active" id="welcome" aria-labelledby="welcome-title">
+      <div class="hero-copy"><p class="eyebrow">✦ A LITTLE CHRISTMAS MAGIC ✦</p><h1 id="welcome-title">A Christmas surprise<br>for <em>my favorite person</em><br><span class="pink-heart">♥</span></h1><p class="intro">For my sanu, my girl, my lady, and the person I’m so grateful to find my way back to.</p><button class="primary-button" data-next>Open your surprise <span>🎁</span></button><p class="tiny-note">best opened with a little time and a warm heart</p></div>
+      <button class="envelope" data-next aria-label="Open the Christmas surprise"><span class="envelope-glow"></span><span class="letter-peek">for my sanu<br><b>with all my love</b></span><span class="envelope-back"></span><span class="envelope-flap"></span><span class="envelope-front"></span><span class="seal">D<span>♥</span>K</span><span class="envelope-sparkle">✦</span></button>
+      <div class="cat-sticker" aria-label="A little bow-wearing kitty says meowy Christmas"><span class="cat-bow">✿</span><span class="cat-face"><i class="ear left"></i><i class="ear right"></i><i class="eye left"></i><i class="eye right"></i><i class="nose"></i><i class="whisker w1"></i><i class="whisker w2"></i><i class="whisker w3"></i><i class="whisker w4"></i></span><span class="cat-caption">meowy christmas!</span></div>
+      <div class="santa-float" aria-hidden="true">🎅🏻<span>ho ho ho!</span></div><span class="star star-a">✧</span><span class="star star-b">✦</span>
     </section>
-    <section class="portrait-panel" aria-label="A favorite photo together">
-      <div class="portrait-frame"><img src="assets/our-memory.jpeg" alt="Dipesh and Kritika sharing a moment together"></div>
-      <p>one favorite frame from our story</p>
-    </section>
-    <section class="moments" id="moments" aria-labelledby="moments-title">
-      <div class="section-heading">
-        <p class="eyebrow">THE LITTLE THINGS</p><h2 id="moments-title">A beautiful kind of busy</h2>
-        <p>Not messages on display. Just the small ways we made time for each other.</p>
-      </div>
-      <div class="moment-grid">
-        <article class="moment-card peach"><span class="moment-icon" aria-hidden="true">☏</span><strong id="calls">0</strong><span class="moment-name">calls that made<br>the distance softer</span></article>
-        <article class="moment-card lilac"><span class="moment-icon" aria-hidden="true">✦</span><strong id="videos">0</strong><span class="moment-name">photos & little clips<br>worth holding onto</span></article>
-        <article class="moment-card cream"><span class="moment-icon" aria-hidden="true">♥</span><strong id="loves">0</strong><span class="moment-name">little love reminders<br>that still feel warm</span></article>
-      </div>
-      <p class="gentle-note">A personal, private snapshot of shared moments—no conversations are shown here.</p>
-    </section>
-    <section class="letter" id="letter" aria-labelledby="letter-title">
-      <p class="eyebrow">A NOTE FROM MY HEART</p>
-      <div class="letter-paper">
-        <span class="petal p-one" aria-hidden="true">✿</span><span class="petal p-two" aria-hidden="true">✦</span>
-        <h2 id="letter-title">I’m grateful for our journey.</h2>
-        <p>Kritika, I know things have been difficult, and I’m sorry for the ways I hurt you. I keep returning to the beauty of how we began—the talks, the laughter, and the care we shared.</p>
-        <p>I’m not asking you to forget anything or decide today. If there is last chance for it, I would be grateful for one chance to listen better, grow, and rebuild trust slowly. And if you need space, I will respect that too.</p>
-        <p class="signature">With love,<br><span>Dipesh</span></p>
-      </div>
-      <button class="copy-button" id="copyButton" type="button">Copy this note</button><p class="copy-status" id="copyStatus" aria-live="polite"></p>
-    </section>
-    <footer>Made with honesty, care, and a hopeful heart.</footer>
+
+    <section class="scene christmas" id="christmas" aria-labelledby="christmas-title"><div class="section-kicker">✧ A LITTLE CHRISTMAS MAGIC ✧</div><div class="tree-wrap"><div class="tree-star">★</div><div class="tree tree-top"></div><div class="tree tree-mid"></div><div class="tree tree-low"></div><div class="tree-trunk"></div><i class="ornament o1"></i><i class="ornament o2"></i><i class="ornament o3"></i><i class="ornament o4"></i><i class="ornament o5"></i><i class="ornament o6"></i><div class="tree-gifts">🎁 🎀 🎁</div></div><div class="section-copy"><p class="eyebrow">THE BEST THING UNDER THE TREE</p><h2 id="christmas-title">You are my<br><em>favorite Christmas gift.</em></h2><p>This season feels warmer with you in my life again. Here’s to choosing each other with more patience, care, and love.</p></div><span class="floating-heart">♥</span></section>
+
+    <section class="scene memories" id="memories" aria-labelledby="memories-title"><div class="section-kicker">✧ LITTLE FRAMES, BIG FEELINGS ✧</div><div class="section-heading"><p class="eyebrow">OUR BEAUTIFUL JOURNEY</p><h2 id="memories-title">A little gallery<br>of <em>my favorite us.</em></h2><p>Every photo holds a moment I’m glad we got to keep.</p></div><div class="gallery-card"><div class="photo-frame"><img id="memoryPhoto" src="assets/memories/memory-01.jpeg" alt="A favorite memory of Kritika and Dipesh" loading="eager"><div class="photo-overlay"><span id="photoCount">01 / 19</span><span>♡</span></div><button class="gallery-arrow prev" id="prevPhoto" aria-label="Previous memory">‹</button><button class="gallery-arrow next" id="nextPhoto" aria-label="Next memory">›</button></div><div class="photo-caption"><span class="caption-spark">✦</span><p id="photoCaption">A little piece of our story</p><span class="caption-spark">✦</span></div><div class="gallery-dots" id="galleryDots" aria-label="Choose a memory photo"></div><p class="swipe-hint">swipe to wander through our memories</p></div><div class="journey"><article><span class="journey-icon">♡</span><div><small>THE LITTLE THINGS</small><h3>Our beautiful memories</h3><p>The laughs, the talks, the photos, and all the ordinary moments that became ours.</p></div></article><article><span class="journey-icon">✦</span><div><small>RIGHT HERE, RIGHT NOW</small><h3>Our new beginning</h3><p>A fresh page, written with more listening, kindness, and room to grow.</p></div></article><article><span class="journey-icon">∞</span><div><small>WHAT I HOPE FOR</small><h3>Our future together</h3><p>More days to make you smile, more memories, and a lifetime of choosing us.</p></div></article></div></section>
+
+    <section class="scene gifts" id="gifts" aria-labelledby="gifts-title"><div class="section-kicker">✧ A LITTLE SOMETHING FOR YOU ✧</div><div class="section-heading"><p class="eyebrow">A LITTLE BOX OF LOVE</p><h2 id="gifts-title">Little gifts<br><em>to make you smile.</em></h2><p>Tap any present for a sweet note from me.</p></div><div class="gift-grid"><button class="gift-card" data-message="Sending you the biggest, coziest hug, my sanu. Take a deep breath and remember how loved you are. ♡"><span class="gift-emoji">🎁</span><b>A cozy little hug</b><small>tap to unwrap</small></button><button class="gift-card" data-message="I love the way you make even the small moments feel special. I hope something makes you smile today, beautiful lady. ♥"><span class="gift-emoji">🎀</span><b>A reason to smile</b><small>tap to unwrap</small></button><button class="gift-card" data-message="I’m grateful we found our way back. I’ll keep learning to love you with patience, honesty, respect, and care. One day at a time. ✨"><span class="gift-emoji">💝</span><b>A little reminder</b><small>tap to unwrap</small></button></div><div class="gift-message" id="giftMessage" role="status" aria-live="polite"></div><div class="heart-burst" id="heartBurst" aria-hidden="true"></div></section>
+
+    <section class="scene letter-scene" id="letter" aria-labelledby="letter-title"><div class="section-kicker">✧ A NOTE FROM MY HEART ✧</div><article class="letter-paper"><span class="paper-stamp">♡</span><p class="eyebrow">MERRY CHRISTMAS, MY SANU</p><h2 id="letter-title">My beautiful Kritika,</h2><div class="letter-body" id="letterBody"></div><p class="signature">All my love,<br><span>Dipesh</span><b>♡</b></p><span class="paper-flower flower-one">✿</span><span class="paper-flower flower-two">✧</span></article><button class="replay-button" id="replayLetter">Read it again ↻</button></section>
+
+    <section class="scene finale" id="finale" aria-labelledby="finale-title"><div class="section-kicker">✧ AND HERE’S TO US ✧</div><div class="firework f1">✦</div><div class="firework f2">✧</div><div class="firework f3">✦</div><div class="final-heart">♥<span>♡</span></div><p class="eyebrow">TO MY GIRL, MY LADY, MY FUTURE WIFE</p><h2 id="finale-title">Merry Christmas,<br><em>Kritika.</em></h2><p class="final-message">I love you, today and always. Here’s to our new beginning—and all the beautiful chapters still waiting for us. ❤️</p><div class="final-signoff">Forever grateful to be yours <span>— Dipesh</span></div><button class="primary-button replay-all" id="replayAll">Experience it again <span>♡</span></button><div class="final-santa">🎅🏻 <span>merry christmas!</span></div></section>
   </main>
+  <nav class="scene-nav" aria-label="Story chapters"><a href="#welcome" class="nav-dot current" aria-label="Welcome"></a><a href="#christmas" class="nav-dot" aria-label="Christmas magic"></a><a href="#memories" class="nav-dot" aria-label="Our memories"></a><a href="#gifts" class="nav-dot" aria-label="Love notes"></a><a href="#letter" class="nav-dot" aria-label="Love letter"></a><a href="#finale" class="nav-dot" aria-label="Final surprise"></a></nav>
+  <footer class="site-footer">made with love, a little pink sparkle, and all my heart · D ♡ K</footer>
   <script src="script.js"></script>
 </body>
 </html>

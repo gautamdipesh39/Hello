@@ -1,15 +1,25 @@
-# A Small Garden of Us
+# For my Sanu, Kritika ♡
 
-A private, phone-friendly reconciliation letter. It contains only summary totals—never WhatsApp messages or call details.
+A pink Christmas surprise from Dipesh, built as a responsive, no-build static website. It includes a six chapter love story, a swipeable gallery using all 19 photos, interactive gift notes, falling snow, and a typewriter letter.
 
-## Personalize it
+## Run it in VS Code
 
-1. The shared photo is stored at `assets/our-memory.jpeg`. Replace it with a favorite image if you want to.
-2. Change the three totals at the top of `script.js`.
-3. Edit the letter in `index.html` and `script.js` together if you change its wording.
+1. Open this `love-portfolio` folder in VS Code.
+2. Open `index.html` in a browser, or use the Live Server extension and choose **Open with Live Server**.
 
-## Send a link she can open on her phone
+The site is plain HTML, CSS, and JavaScript. It does not need npm or a build step.
 
-The simplest approach is Netlify Drop: go to [app.netlify.com/drop](https://app.netlify.com/drop), drag the **love-portfolio** folder onto the page, then send the generated `https://…netlify.app` link. The site will open in any phone browser.
+## Publish with GitHub Pages
 
-For a link you can update later, create a GitHub repository, upload this folder, then enable **Settings → Pages**. Share the resulting GitHub Pages link. To let her edit it herself, invite her as a repository collaborator—only do this if she wants that access.
+1. Create a GitHub repository and add this folder’s files to it.
+2. In the repository, open **Settings → Pages**.
+3. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+4. When GitHub Pages finishes deploying, send Kritika the URL shown in the Pages settings. She can open it in her phone browser.
+
+Keep `index.html`, `styles.css`, `script.js`, and `assets/` together in the repository. The gallery images live in `assets/memories/`.
+
+## Personalize
+
+- Change the letter and gift messages in `script.js`.
+- Replace gallery images in `assets/memories/` while keeping the filenames `memory-01.jpeg` through `memory-19.jpeg`, or update `photoCount` if you add or remove photos.
+- Edit the corresponding captions in the `photoCaptions` list in `script.js`.
