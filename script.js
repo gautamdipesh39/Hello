@@ -81,6 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const count = document.getElementById('photoCount');
   const caption = document.getElementById('photoCaption');
   const dots = document.getElementById('galleryDots');
+  const photoFrame = image.closest('.photo-frame');
   let currentPhoto = 0;
   const photoButtons = Array.from({ length: photoCount }, (_, i) => {
     const button = document.createElement('button');
@@ -94,6 +95,10 @@ document.addEventListener('DOMContentLoaded', () => {
     image.classList.remove('slide-forward', 'slide-back');
     void image.offsetWidth;
     image.classList.add(direction < 0 ? 'slide-back' : 'slide-forward');
+    photoFrame.classList.remove('is-changing');
+    void photoFrame.offsetWidth;
+    photoFrame.classList.add('is-changing');
+    setTimeout(() => photoFrame.classList.remove('is-changing'), 950);
     count.textContent = `${String(currentPhoto + 1).padStart(2, '0')} / ${photoCount}`;
     caption.textContent = photoCaptions[currentPhoto] || 'A little piece of our story';
     photoButtons.forEach((dot, i) => dot.classList.toggle('active', i === currentPhoto));
@@ -122,7 +127,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const bounds = gallery.getBoundingClientRect();
     const visible = bounds.bottom > 0 && bounds.top < innerHeight;
     if (!slideshowPaused && !gallery.dataset.hovered && !gallery.dataset.focused && visible && document.visibilityState === 'visible') showPhoto(currentPhoto + 1, 1);
-  }, 4600);
+  }, 3400);
   let suppressImageClickUntil = 0;
   image.addEventListener('click', () => {
     if (Date.now() > suppressImageClickUntil) showPhoto(currentPhoto + 1, 1);
