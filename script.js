@@ -14,10 +14,11 @@ const chapters = [
   ['letter', 'A NOTE FROM MY HEART'], ['finale', 'HERE’S TO US']
 ];
 const letterParagraphs = [
-  'Having you back in my life is the most beautiful Christmas gift I could ask for. I’m so grateful we found our way back to each other, and for every memory that brought us here.',
-  'I want to love you with more care, patience, honesty, and respect. I know a new beginning is something we build gently, through listening, learning, and showing up for each other day by day.',
-  'I want to be a reason behind your smile and make you feel special—not just today, but in all the little ordinary moments too. I’m excited for the memories still ahead of us and the future we can keep growing toward together.',
-  'Merry Christmas, my beautiful lady. I love you so much, my sanu. Here’s to our new beginning. ❤️🫶'
+  'Merry Christmas, my sanu ! 🎄❤️',
+  'Having you back in my life is the most beautiful Christmas gift I could ever ask for.',
+  'I\'m so grateful that we found our way back to each other. This Christmas, I just want to promise you more love, care, respect, and beautiful memories together.',
+  'I want to be the reason behind your smile and make you feel special every single day.',
+  'I love you so much, my beautiful ladyy . Here\'s to our new beginning. ❤️🫶'
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -84,28 +85,61 @@ document.addEventListener('DOMContentLoaded', () => {
   const photoButtons = Array.from({ length: photoCount }, (_, i) => {
     const button = document.createElement('button');
     button.type = 'button'; button.setAttribute('aria-label', `Show memory ${i + 1}`);
-    button.addEventListener('click', () => showPhoto(i)); dots.append(button); return button;
+    button.addEventListener('click', () => showPhoto(i, i >= currentPhoto ? 1 : -1)); dots.append(button); return button;
   });
-  function showPhoto(index) {
+  function showPhoto(index, direction = 1) {
     currentPhoto = (index + photoCount) % photoCount;
     image.src = `assets/memories/memory-${String(currentPhoto + 1).padStart(2, '0')}.jpeg`;
     image.alt = `Memory ${currentPhoto + 1} of Kritika and Dipesh`;
+    image.classList.remove('slide-forward', 'slide-back');
+    void image.offsetWidth;
+    image.classList.add(direction < 0 ? 'slide-back' : 'slide-forward');
     count.textContent = `${String(currentPhoto + 1).padStart(2, '0')} / ${photoCount}`;
     caption.textContent = photoCaptions[currentPhoto] || 'A little piece of our story';
     photoButtons.forEach((dot, i) => dot.classList.toggle('active', i === currentPhoto));
   }
-  document.getElementById('prevPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1));
-  document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1));
+  document.getElementById('prevPhoto').addEventListener('click', () => showPhoto(currentPhoto - 1, -1));
+  document.getElementById('nextPhoto').addEventListener('click', () => showPhoto(currentPhoto + 1, 1));
   showPhoto(0);
+  const gallery = document.querySelector('.gallery-card');
+  const galleryPlay = document.getElementById('galleryPlay');
+  let slideshowPaused = false;
+  function syncSlideshowButton() {
+    galleryPlay.innerHTML = slideshowPaused ? '▶ <span>Play slideshow</span>' : 'Ⅱ <span>Pause slideshow</span>';
+    galleryPlay.setAttribute('aria-label', slideshowPaused ? 'Play slideshow' : 'Pause slideshow');
+  }
+  galleryPlay.addEventListener('click', () => { slideshowPaused = !slideshowPaused; syncSlideshowButton(); });
+  gallery.addEventListener('mouseenter', () => { gallery.dataset.hovered = 'true'; });
+  gallery.addEventListener('mouseleave', () => { delete gallery.dataset.hovered; });
+  gallery.addEventListener('focusin', () => { gallery.dataset.focused = 'true'; });
+  gallery.addEventListener('focusout', event => {
+    if (!gallery.contains(event.relatedTarget)) delete gallery.dataset.focused;
+  });
+  gallery.addEventListener('click', event => {
+    if (event.detail && document.activeElement instanceof HTMLElement && gallery.contains(document.activeElement)) document.activeElement.blur();
+  });
+  setInterval(() => {
+    const bounds = gallery.getBoundingClientRect();
+    const visible = bounds.bottom > 0 && bounds.top < innerHeight;
+    if (!slideshowPaused && !gallery.dataset.hovered && !gallery.dataset.focused && visible && document.visibilityState === 'visible') showPhoto(currentPhoto + 1, 1);
+  }, 4600);
+  let suppressImageClickUntil = 0;
+  image.addEventListener('click', () => {
+    if (Date.now() > suppressImageClickUntil) showPhoto(currentPhoto + 1, 1);
+  });
   let touchStartX = 0;
   image.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
   image.addEventListener('touchend', event => {
     const distance = event.changedTouches[0].clientX - touchStartX;
-    if (Math.abs(distance) > 45) showPhoto(currentPhoto + (distance < 0 ? 1 : -1));
+    if (Math.abs(distance) > 45) {
+      suppressImageClickUntil = Date.now() + 500;
+      showPhoto(currentPhoto + (distance < 0 ? 1 : -1), distance < 0 ? 1 : -1);
+    }
   }, { passive: true });
   image.addEventListener('keydown', event => {
-    if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1);
-    if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1);
+    if (event.key === 'ArrowRight') showPhoto(currentPhoto + 1, 1);
+    if (event.key === 'ArrowLeft') showPhoto(currentPhoto - 1, -1);
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); showPhoto(currentPhoto + 1, 1); }
   });
 
   // Gift notes reveal on tap and make a small heart burst.
